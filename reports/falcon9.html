@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falcon 9 Specifications</title>
+    <!-- Load Tailwind CSS from CDN for a clean and responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom font-family for a modern look */
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main container for the specifications, styled with Tailwind -->
+    <main class="w-full max-w-2xl bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-700">
+        <h1 class="text-3xl font-bold text-center mb-6 text-white">Falcon 9 Specifications</h1>
+
+        <!-- Container where the data will be dynamically rendered -->
+        <div id="specs-container" class="space-y-6">
+            <!-- Data will be populated here by JavaScript -->
+            <div id="general-specs-section"></div>
+            <div id="payload-capacity-section"></div>
+            <div id="engines-section"></div>
+        </div>
+    </main>
+
+    <script>
+        // Data from the user's selected document is structured here as a JavaScript object.
+        // This is a common and effective way to manage data in web applications.
+        const falcon9Data = {
+            general: {
+                title: "General Specifications",
+                items: [
+                    { label: "Height", value: "70 m (229.6 ft)" },
+                    { label: "Diameter", value: "3.7 m (12 ft)" },
+                    { label: "Mass", value: "549,054 kg (1,207,920 lbs)" },
+                    { label: "Stages", value: "2" }
+                ]
+            },
+            payload: {
+                title: "Payload Capacity",
+                items: [
+                    { label: "To Low Earth Orbit (LEO)", value: "22,800 kg (50,265 lbs)" },
+                    { label: "To Geosynchronous Transfer Orbit (GTO)", value: "8,300 kg (18,300 lbs)" },
+                    { label: "To Mars", value: "4,020 kg (8,860 lbs)" }
+                ]
+            },
+            engines: {
+                title: "Engines",
+                items: [
+                    { label: "First Stage", value: "9 Merlin engines" },
+                    { label: "Second Stage", value: "1 Merlin Vacuum engine" },
+                    { label: "First Stage Thrust at Sea Level", value: "> 1.7 million lbs" }
+                ]
+            }
+        };
+
+        // Function to create a section with a heading and a list of key-value pairs.
+        function createSpecSection(containerId, data) {
+            const container = document.getElementById(containerId);
+            if (!container) {
+                console.error(`Container with ID "${containerId}" not found.`);
+                return;
+            }
+
+            // Create and append the section title.
+            const titleElement = document.createElement('h2');
+            titleElement.className = "text-xl font-semibold mb-4 text-white";
+            titleElement.textContent = data.title;
+            container.appendChild(titleElement);
+
+            // Create and append a list for the specifications.
+            const listElement = document.createElement('ul');
+            listElement.className = "space-y-2";
+
+            // Loop through the items and create a list item for each one.
+            data.items.forEach(item => {
+                const listItem = document.createElement('li');
+                listItem.className = "bg-gray-700 p-4 rounded-lg flex justify-between items-center";
+                listItem.innerHTML = `
+                    <span class="font-medium text-gray-400">${item.label}:</span>
+                    <span class="text-white">${item.value}</span>
+                `;
+                listElement.appendChild(listItem);
+            });
+
+            container.appendChild(listElement);
+        }
+
+        // Wait for the window to load before running the script.
+        window.onload = function() {
+            // Call the function for each section of the data.
+            createSpecSection("general-specs-section", falcon9Data.general);
+            createSpecSection("payload-capacity-section", falcon9Data.payload);
+            createSpecSection("engines-section", falcon9Data.engines);
+        };
+    </script>
+</body>
+</html>

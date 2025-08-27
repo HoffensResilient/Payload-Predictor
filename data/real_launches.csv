@@ -1,0 +1,9 @@
+rocket_name,propellant_mass_kg,structural_mass_kg,isp_seconds,delta_v,target_orbit,payload_mass_kg
+Falcon 9,411000,25600,340,7800,LEO,22800
+Electron,14500,1600,326,7800,LEO,300
+Atlas V 541,304600,22500,338,9200,MEO,5700
+Ariane 5,595000,41000,316,10000,GTO,10500
+Soyuz-2.1b,242000,18000,326,7800,LEO,7100
+Long March 3B,494000,33000,300,10000,GTO,
+Falcon 9 Block 5,411000,25600,340,,LEO,
+Mach24Orbitals,15,5,280,300,Suborbital,2
